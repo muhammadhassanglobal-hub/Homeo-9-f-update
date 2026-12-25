@@ -1,4 +1,4 @@
-name: Build Android APK (Nexora Hemopathic v2.6)
+name: Build Android APK (Nexora Hemopathic v3.6)
 
 on:
   push:
@@ -45,10 +45,10 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Rename APK Artifact
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Nexora_Hemopathic_v2.6.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Nexora_Hemopathic_v3.6.apk
 
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Nexora_Hemopathic_v2.6_Android_APK
-          path: Nexora_Hemopathic_v2.6.apk
+          name: Nexora_Hemopathic_v3.6_Android_APK
+          path: Nexora_Hemopathic_v3.6.apk
