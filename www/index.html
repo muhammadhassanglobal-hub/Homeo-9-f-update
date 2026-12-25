@@ -742,5 +742,29 @@
 
   <script src="./pos-core.js"></script>
   <script src="./pos-sync.js"></script>
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      if ((host !== '127.0.0.1' && host !== 'localhost') || window.Capacitor) return;
+      function sendPing() {
+        try {
+          fetch('/api/desktop/ping', { method: 'POST', keepalive: true }).catch(function () {});
+        } catch (e) {}
+      }
+      function sendClosing() {
+        try {
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon('/api/desktop/closing');
+          } else {
+            fetch('/api/desktop/closing', { method: 'POST', keepalive: true }).catch(function () {});
+          }
+        } catch (e) {}
+      }
+      sendPing();
+      setInterval(sendPing, 2000);
+      window.addEventListener('beforeunload', sendClosing);
+      window.addEventListener('pagehide', sendClosing);
+    })();
+  </script>
 </body>
 </html>
